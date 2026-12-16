@@ -13,8 +13,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	serpapi "github.com/mathif92/prices-recommender/pkg/client/serpapi"
 	"github.com/mathif92/prices-recommender/internal/dal/testhelpers"
+	serpapi "github.com/mathif92/prices-recommender/pkg/client/serpapi"
 	"github.com/mathif92/prices-recommender/pkg/repositories"
 	"github.com/mathif92/prices-recommender/pkg/types"
 )
@@ -49,43 +49,43 @@ func sampleHotelsResponse() serpapi.GetHotelsResponse {
 		}{TotalResults: 2},
 		Properties: []serpapi.Property{
 			{
-				Type:        "hotel",
-				Name:        "Grand Resort Cancun",
-				Link:        "https://www.google.com/travel/hotel/grand",
-				Description: "Beachfront luxury resort",
+				Type:                       "hotel",
+				Name:                       "Grand Resort Cancun",
+				Link:                       "https://www.google.com/travel/hotel/grand",
+				Description:                "Beachfront luxury resort",
 				SerpapiPropertyDetailsLink: "https://serpapi.com/details/1",
-				OverallRating: 4.5,
-				Reviews:       350,
+				OverallRating:              4.5,
+				Reviews:                    350,
 				TotalRate: serpapi.PriceValue{
 					ExtractedLowest: 45000,
 				},
 				CheckInTime:  "15:00",
 				CheckOutTime: "12:00",
-				Amenities:   []string{"pool", "all inclusive", "wifi"},
+				Amenities:    []string{"pool", "all inclusive", "wifi"},
 				ReviewsBreakdown: []serpapi.ReviewBreakdown{
 					{
-						Name:         "Cleanliness",
-						Positive:     150,
-						Negative:     10,
-						Neutral:      40,
+						Name:        "Cleanliness",
+						Positive:    150,
+						Negative:    10,
+						Neutral:     40,
 						SerpapiLink: "https://serpapi.com/reviews/1/clean",
 					},
 					{
-						Name:         "Location",
-						Positive:     200,
-						Negative:     5,
-						Neutral:      45,
+						Name:        "Location",
+						Positive:    200,
+						Negative:    5,
+						Neutral:     45,
 						SerpapiLink: "https://serpapi.com/reviews/1/loc",
 					},
 				},
 			},
 			{
-				Type:        "hotel",
-				Name:        "Beach Hotel Cancun",
-				Link:        "https://www.google.com/travel/hotel/beach",
+				Type:                       "hotel",
+				Name:                       "Beach Hotel Cancun",
+				Link:                       "https://www.google.com/travel/hotel/beach",
 				SerpapiPropertyDetailsLink: "https://serpapi.com/details/2",
-				OverallRating: 3.8,
-				Reviews:       120,
+				OverallRating:              3.8,
+				Reviews:                    120,
 				TotalRate: serpapi.PriceValue{
 					ExtractedLowest: 25000,
 				},
@@ -223,12 +223,12 @@ func TestCollectHotelsSkipsZeroPrice(t *testing.T) {
 				CheckOutTime:  "12:00",
 			},
 			{
-				Type:    "hotel",
-				Name:    "Real Priced Hotel",
-				Link:    "https://example.com/real",
+				Type:          "hotel",
+				Name:          "Real Priced Hotel",
+				Link:          "https://example.com/real",
 				OverallRating: 3.5,
-				Reviews: 50,
-				TotalRate: serpapi.PriceValue{ExtractedLowest: 20000},
+				Reviews:       50,
+				TotalRate:     serpapi.PriceValue{ExtractedLowest: 20000},
 			},
 		},
 	}

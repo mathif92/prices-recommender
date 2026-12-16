@@ -36,7 +36,7 @@ func mapPropertyToHotelData(p serpapi.Property, params types.CollectParams) type
 		CheckinTime:         strPtr(p.CheckInTime),
 		CheckoutTime:        strPtr(p.CheckOutTime),
 		PropertyDetailsLink: strPtr(p.SerpapiPropertyDetailsLink),
-		CreatedAt:       &now,
+		CreatedAt:           &now,
 	}
 
 	rating := types.HotelRating{

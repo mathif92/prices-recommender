@@ -62,7 +62,7 @@ var dbQueries map[dbQuery]string = map[dbQuery]string{
 	deleteVacationsByYear: `
 		DELETE FROM vacations WHERE year = $1
 	`,
-	
+
 	insertHotels: `
 		INSERT INTO hotels (name, description, link, rating, location, is_all_inclusive, created_at)
 		VALUES (:name, :description, :link, :rating, :location, :is_all_inclusive, :created_at)

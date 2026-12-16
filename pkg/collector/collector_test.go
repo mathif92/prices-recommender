@@ -12,10 +12,10 @@ import (
 )
 
 type fakeCollector struct {
-	name    string
-	data    []types.HotelData
-	err     error
-	called  bool
+	name   string
+	data   []types.HotelData
+	err    error
+	called bool
 }
 
 func (f *fakeCollector) Collect(_ context.Context, _ types.CollectParams) ([]types.HotelData, error) {

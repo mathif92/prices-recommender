@@ -36,15 +36,15 @@ type Handler struct {
 }
 
 type Config struct {
-	Log              logrus.FieldLogger
-	Repo             repositories.DataRepository
-	Collector        CollectorRunner
-	Scheduler        SchedulerRunner
-	JWTSecret        string
-	GoogleClientID   string
-	GoogleSecret     string
-	GoogleRedirect   string
-	BaseURL          string
+	Log            logrus.FieldLogger
+	Repo           repositories.DataRepository
+	Collector      CollectorRunner
+	Scheduler      SchedulerRunner
+	JWTSecret      string
+	GoogleClientID string
+	GoogleSecret   string
+	GoogleRedirect string
+	BaseURL        string
 }
 
 func NewHandler(cfg Config) *Handler {

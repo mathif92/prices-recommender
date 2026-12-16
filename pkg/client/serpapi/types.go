@@ -162,38 +162,38 @@ type SerpapiPagination struct {
 }
 
 type GetFlightsResponse struct {
-	SearchMetadata   SearchMetadata    `json:"search_metadata"`
-	SearchParameters SearchParameters  `json:"search_parameters"`
-	BestFlights      []FlightOffer     `json:"best_flights"`
-	OtherFlights     []FlightOffer     `json:"other_flights"`
-	PriceInsights    *PriceInsights    `json:"price_insights,omitempty"`
+	SearchMetadata   SearchMetadata   `json:"search_metadata"`
+	SearchParameters SearchParameters `json:"search_parameters"`
+	BestFlights      []FlightOffer    `json:"best_flights"`
+	OtherFlights     []FlightOffer    `json:"other_flights"`
+	PriceInsights    *PriceInsights   `json:"price_insights,omitempty"`
 }
 
 type FlightOffer struct {
-	Flights        []Flight          `json:"flights"`
-	Layovers       []Layover         `json:"layovers,omitempty"`
-	TotalDuration  string            `json:"total_duration"`
-	Price          int               `json:"price"`
-	Type           string            `json:"type"`
-	AirlineLogo    string            `json:"airline_logo"`
+	Flights         []Flight          `json:"flights"`
+	Layovers        []Layover         `json:"layovers,omitempty"`
+	TotalDuration   string            `json:"total_duration"`
+	Price           int               `json:"price"`
+	Type            string            `json:"type"`
+	AirlineLogo     string            `json:"airline_logo"`
 	BookingMetadata map[string]string `json:"booking_metadata,omitempty"`
-	TravelClass    string            `json:"travel_class,omitempty"`
-	Extensions     []string          `json:"extensions,omitempty"`
+	TravelClass     string            `json:"travel_class,omitempty"`
+	Extensions      []string          `json:"extensions,omitempty"`
 }
 
 type Flight struct {
-	DepartureAirport  Airport   `json:"departure_airport"`
-	ArrivalAirport    Airport   `json:"arrival_airport"`
-	DepartureTime     string    `json:"departure_time"`
-	ArrivalTime       string    `json:"arrival_time"`
-	Duration          string    `json:"duration"`
-	Airplane          string    `json:"airplane,omitempty"`
-	Airline           string    `json:"airline"`
-	AirlineLogo       string    `json:"airline_logo"`
-	TravelClass       string    `json:"travel_class,omitempty"`
-	FlightNumber      int       `json:"flight_number"`
-	Extensions        []string  `json:"extensions,omitempty"`
-	TicketAlsoSoldBy  []string  `json:"ticket_also_sold_by,omitempty"`
+	DepartureAirport Airport  `json:"departure_airport"`
+	ArrivalAirport   Airport  `json:"arrival_airport"`
+	DepartureTime    string   `json:"departure_time"`
+	ArrivalTime      string   `json:"arrival_time"`
+	Duration         string   `json:"duration"`
+	Airplane         string   `json:"airplane,omitempty"`
+	Airline          string   `json:"airline"`
+	AirlineLogo      string   `json:"airline_logo"`
+	TravelClass      string   `json:"travel_class,omitempty"`
+	FlightNumber     int      `json:"flight_number"`
+	Extensions       []string `json:"extensions,omitempty"`
+	TicketAlsoSoldBy []string `json:"ticket_also_sold_by,omitempty"`
 }
 
 type Airport struct {
@@ -210,15 +210,15 @@ type Layover struct {
 }
 
 type PriceInsights struct {
-	LowestPrice      int    `json:"lowest_price"`
-	PriceLevel       string `json:"price_level"`
-	TypicalPriceRange []int `json:"typical_price_range,omitempty"`
+	LowestPrice       int    `json:"lowest_price"`
+	PriceLevel        string `json:"price_level"`
+	TypicalPriceRange []int  `json:"typical_price_range,omitempty"`
 }
 
 type GetPackagesResponse struct {
-	SearchMetadata   SearchMetadata     `json:"search_metadata"`
-	SearchParameters SearchParameters   `json:"search_parameters"`
-	Packages         []PackageOffer     `json:"packages,omitempty"`
+	SearchMetadata   SearchMetadata   `json:"search_metadata"`
+	SearchParameters SearchParameters `json:"search_parameters"`
+	Packages         []PackageOffer   `json:"packages,omitempty"`
 }
 
 type PackageOffer struct {

@@ -10,15 +10,15 @@ type HotelData struct {
 }
 
 type HotelPrice struct {
-	ID                   int64      `json:"id"`
-	Price                float64    `json:"price"`
-	StartDate            time.Time  `json:"start_date"`
-	EndDate              time.Time  `json:"end_date"`
-	Currency             string     `json:"currency"`
-	CheckinTime          *string    `json:"checkin_time"`
-	CheckoutTime         *string    `json:"checkout_time"`
-	PropertyDetailsLink  *string    `json:"property_details_link"`
-	CreatedAt        *time.Time `json:"created_at"`
+	ID                  int64      `json:"id"`
+	Price               float64    `json:"price"`
+	StartDate           time.Time  `json:"start_date"`
+	EndDate             time.Time  `json:"end_date"`
+	Currency            string     `json:"currency"`
+	CheckinTime         *string    `json:"checkin_time"`
+	CheckoutTime        *string    `json:"checkout_time"`
+	PropertyDetailsLink *string    `json:"property_details_link"`
+	CreatedAt           *time.Time `json:"created_at"`
 }
 
 type Hotel struct {

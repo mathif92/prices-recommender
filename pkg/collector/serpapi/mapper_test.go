@@ -17,18 +17,18 @@ func TestMapPropertyToHotelData(t *testing.T) {
 	}
 
 	p := serpapi.Property{
-		Name:        "Grand Resort Cancun",
-		Description: "A luxurious beachfront resort",
-		Link:        "https://example.com/grand",
+		Name:          "Grand Resort Cancun",
+		Description:   "A luxurious beachfront resort",
+		Link:          "https://example.com/grand",
 		OverallRating: 4.5,
-		Reviews:     200,
+		Reviews:       200,
 		TotalRate: serpapi.PriceValue{
 			ExtractedLowest: 35000,
 		},
-		CheckInTime:  "15:00",
-		CheckOutTime: "12:00",
+		CheckInTime:                "15:00",
+		CheckOutTime:               "12:00",
 		SerpapiPropertyDetailsLink: "https://serpapi.com/details",
-		Amenities: []string{"pool", "all inclusive", "wifi"},
+		Amenities:                  []string{"pool", "all inclusive", "wifi"},
 		ReviewsBreakdown: []serpapi.ReviewBreakdown{
 			{Name: "Cleanliness", Positive: 80, Negative: 5, Neutral: 15, SerpapiLink: "https://serpapi.com/clean"},
 		},
@@ -67,9 +67,9 @@ func TestMapPropertyToHotelData(t *testing.T) {
 
 func TestMapPropertyAllInclusiveDetection(t *testing.T) {
 	tests := []struct {
-		name     string
+		name      string
 		amenities []string
-		want     bool
+		want      bool
 	}{
 		{"all inclusive keyword", []string{"pool", "all inclusive", "wifi"}, true},
 		{"case insensitive", []string{"All Inclusive"}, true},
@@ -82,10 +82,10 @@ func TestMapPropertyAllInclusiveDetection(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			p := serpapi.Property{
-				Name:       "Hotel",
-				Link:       "https://example.com",
-				Amenities:  tt.amenities,
-				TotalRate:  serpapi.PriceValue{ExtractedLowest: 100},
+				Name:      "Hotel",
+				Link:      "https://example.com",
+				Amenities: tt.amenities,
+				TotalRate: serpapi.PriceValue{ExtractedLowest: 100},
 			}
 			result := mapPropertyToHotelData(p, params)
 			assert.Equal(t, tt.want, result.Hotel.IsAllInclusive)

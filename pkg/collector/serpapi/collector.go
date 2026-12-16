@@ -12,8 +12,8 @@ import (
 )
 
 const (
-	collectorName     = "Serp API"
-	dropThreshold     = 0.10
+	collectorName = "Serp API"
+	dropThreshold = 0.10
 )
 
 type serpApiCollector struct {
@@ -127,14 +127,14 @@ func (d *serpApiCollector) collectHotels(ctx context.Context, params types.Colle
 		d.checkDrop(ctx, hd)
 
 		prices = append(prices, repositories.Price{
-			HotelID:       hd.Hotel.ID,
-			Price:         hd.Price.Price,
-			StartDate:     hd.Price.StartDate,
-			EndDate:       hd.Price.EndDate,
-			Currency:      hd.Price.Currency,
-			CheckinTime:   hd.Price.CheckinTime,
-			CheckoutTime:  hd.Price.CheckoutTime,
-			CreatedAt: hd.Price.CreatedAt,
+			HotelID:      hd.Hotel.ID,
+			Price:        hd.Price.Price,
+			StartDate:    hd.Price.StartDate,
+			EndDate:      hd.Price.EndDate,
+			Currency:     hd.Price.Currency,
+			CheckinTime:  hd.Price.CheckinTime,
+			CheckoutTime: hd.Price.CheckoutTime,
+			CreatedAt:    hd.Price.CreatedAt,
 		})
 	}
 	if _, err := d.dataRepo.SavePrices(ctx, prices); err != nil {

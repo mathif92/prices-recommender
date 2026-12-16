@@ -161,15 +161,15 @@ func (r *dataRepository) SavePrices(ctx context.Context, prices []Price) ([]Pric
 	for i, price := range prices {
 		var id int64
 		if err := stmt.QueryRowxContext(ctx, map[string]any{
-			"hotel_id":               price.HotelID,
-			"price":                  price.Price,
-			"start_date":             price.StartDate,
-			"end_date":               price.EndDate,
-			"currency":               price.Currency,
-			"checkin_time":           price.CheckinTime,
-			"checkout_time":          price.CheckoutTime,
-			"property_details_link":  price.PropertyDetailsLink,
-			"created_at":             price.CreatedAt,
+			"hotel_id":              price.HotelID,
+			"price":                 price.Price,
+			"start_date":            price.StartDate,
+			"end_date":              price.EndDate,
+			"currency":              price.Currency,
+			"checkin_time":          price.CheckinTime,
+			"checkout_time":         price.CheckoutTime,
+			"property_details_link": price.PropertyDetailsLink,
+			"created_at":            price.CreatedAt,
 		}).Scan(&id); err != nil {
 			return nil, err
 		}
