@@ -1,5 +1,7 @@
 # Prices Recommender
 
+[![CI](https://github.com/mathif92/prices-recommender/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mathif92/prices-recommender/actions/workflows/ci.yml)
+
 Collects hotel prices, ratings and reviews from SerpAPI (Google Hotels), stores
 them in PostgreSQL, detects price drops, sends optional HTML email alerts, and
 exposes a small REST API plus a React UI for browsing data and managing
@@ -237,7 +239,7 @@ on startup.
 Other checks:
 
 ```shell
-gofmt -l . | grep -v '^frontend/dist'
+gofmt -l .
 go vet ./...
 go build ./...
 ```
@@ -300,4 +302,6 @@ hotels_riviera_maya_example.json  # Sample SerpAPI response for reference
 - **Email**: SMTP uses plain `smtp.SendMail` without an explicit TLS
   configuration; with SMTP unset, alerts are logged only.
 - **No auto-migrations** in `cmd/app`; apply migrations as shown above.
-- **No API spec or CI workflow** in this repository yet.
+- **No API spec** (OpenAPI/Swagger) yet. CI (`.github/workflows/ci.yml`) runs
+  gofmt/vet/build and the testcontainers test suite (Docker is available on
+  GitHub runners), plus the frontend build.
